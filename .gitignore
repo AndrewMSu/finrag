@@ -1,0 +1,20 @@
+# data files - too large for github
+data/raw/
+data/processed/
+rag/index/
+
+# python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+
+# model cache
+model_cache/
+
+# environment
+.env
+
+# evaluation outputs
+evaluation_results.json
