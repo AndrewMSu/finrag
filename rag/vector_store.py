@@ -4,6 +4,7 @@ import faiss
 from sentence_transformers import SentenceTransformer
 from config import CHUNKS_PATH, INDEX_PATH, EMBEDDING_MODEL
 
+# Loads in chunks and extract text to convert into faiss.index
 def build_index() -> None:
     with open(CHUNKS_PATH, "r", encoding="utf-8") as f:
         chunks = json.load(f)
@@ -28,6 +29,7 @@ def build_index() -> None:
 
     print(f"Total vectors indexed: {index.ntotal}")
 
+# Reads index from disk and returns it
 def load_index() -> faiss.IndexFlatL2:
     index = faiss.read_index(str(INDEX_PATH))
     return index

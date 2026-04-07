@@ -4,6 +4,7 @@ from sentence_transformers import SentenceTransformer
 from config import CHUNKS_PATH, EMBEDDING_MODEL, TOP_K
 from rag.vector_store import load_index
 
+# Takes plain english and converts it into a vector and searches FAISS index for the closest matching vectors and return text chunks that are related
 def retrieve(query: str) -> list:
     index = load_index()
 

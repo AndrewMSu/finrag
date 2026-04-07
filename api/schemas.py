@@ -8,6 +8,7 @@ class Sentiment(Enum):
 
 class QueryResponse(BaseModel):
     company: str
+    company_ticker: str
     summary: str
     sentiment: Sentiment
     risks: list[str]

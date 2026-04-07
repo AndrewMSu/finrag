@@ -9,6 +9,7 @@ import json
 from openai import OpenAI
 from api.schemas import QueryResponse, ErrorResponse
 
+# loads model and index and stores them in app state so that you can access them with out reloading every request
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     app.state.model = SentenceTransformer(EMBEDDING_MODEL)
@@ -20,6 +21,7 @@ async def lifespan(app: FastAPI):
 
 app = FastAPI(lifespan=lifespan)
 
+# 
 def format_context(chunks: list) -> str:
     formatted_list = []
 
@@ -36,6 +38,7 @@ def call_vllm(context: str, query: str) -> dict:
     You are a financial analyst. Analyze the following SEC filing excerpts and respond ONLY with valid JSON in this exact format:
     {
         "company": "company name",
+        "company_ticker: "company stock ticker",
         "summary": "2-3 sentence summary",
         "sentiment": "positive or negative or neutral",
         "risks": ["risk 1", "risk 2", "risk 3"]
@@ -73,6 +76,7 @@ def call_vllm(context: str, query: str) -> dict:
     except json.JSONDecodeError:
         return {
             "company": "unknown",
+            "company_ticker": "unknown",
             "summary": content,
             "sentiment": "neutral",
             "risks": ["Could not parse structured output"]
